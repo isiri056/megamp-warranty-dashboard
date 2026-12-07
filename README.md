@@ -2,6 +2,10 @@
 
 A single-page dashboard for staff to view and update battery warranty claims. Built for the Megamp internship technical task (Software).
 
+## Live Demo
+
+ https://isiri056.github.io/megamp-warranty-dashboard/
+ 
 ## About
 
 When a customer's battery fails, a warranty claim is raised and moves through fixed stages: New, Inspection, then Approved or Rejected. This page lets staff see the claims, search and filter them, and move each one to its next stage.
