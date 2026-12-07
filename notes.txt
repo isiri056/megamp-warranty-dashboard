@@ -1,0 +1,32 @@
+BATTERY WARRANTY CLAIMS DASHBOARD - NOTES
+Megamp internship technical task (Software)
+Isiri H S, RNS Institute of Technology
+
+1. WHAT I BUILT
+- index.html: single-file dashboard (HTML, CSS, vanilla JavaScript, no libraries).
+  15 made-up claims, summary cards, search by claim number or serial,
+  status filter, and a button to move each claim to its next stage.
+  Flow: New -> Inspection -> Approved or Rejected. Closed claims cannot change.
+- proposal.pdf: one-page backend proposal (Azure, PostgreSQL, tables, roles).
+
+2. WHAT I WOULD ADD WITH MORE TIME
+- Login and roles: Viewer, Technician, Approver, Admin, checked on the server.
+- Audit history: show who changed a claim and when, with a remarks box
+  (reason for approval or rejection).
+- Real backend: build the API and PostgreSQL database from proposal.pdf, so
+  changes are saved and shared between staff instead of resetting on refresh.
+- Claim detail page: customer details, inspection notes, photos of the battery.
+- Confirmation step before Approve/Reject, plus an Undo for mistakes made
+  before the claim is closed.
+- Sorting by date, pagination for large numbers of claims, and export to CSV.
+- Add new claims from a form with validation (duplicate claim number or
+  serial, bad dates).
+- Automated tests for the filter and status-flow logic.
+- Notifications (email or WhatsApp) to the customer when a claim is decided.
+
+3. AI TOOLS USED
+- Claude (Anthropic): I explained what I want to build, how it should be visible to the people
+  and it helped me plan the work, review the dashboard.
+- Figma for the dashboard design just to check previously how it looks.
+- I tested the dashboard myself in the browser and reviewed the code so I can
+  explain and change it in the interview.
