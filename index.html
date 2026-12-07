@@ -97,10 +97,22 @@
     }
 
     /* ==========================================================================
-       Status Pipeline Summary Panel
+       Two-Column Dashboard Layout & Vertical Status Pipeline
        ========================================================================== */
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .dashboard-main {
+      min-inline-size: 0;
+    }
+
     .pipeline-wrapper {
-      margin-block-end: 1.25rem;
+      position: sticky;
+      top: 1.25rem;
     }
 
     .pipeline-panel {
@@ -108,15 +120,12 @@
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
       padding: 1.125rem 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
     }
 
     .pipeline-total {
-      flex: 0 0 auto;
-      padding-inline-end: 1.5rem;
-      border-inline-end: 1px solid var(--border-color);
+      padding-block-end: 1rem;
+      margin-block-end: 1rem;
+      border-block-end: 1px solid var(--border-color);
     }
 
     .pipeline-total-label {
@@ -138,24 +147,41 @@
     }
 
     .pipeline-stages {
-      flex: 1;
+      position: relative;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    /* Thin vertical connector line linking the stage dots */
+    .pipeline-stages::before {
+      content: "";
+      position: absolute;
+      left: 3.5px;
+      top: 0.65rem;
+      bottom: 1.25rem;
+      width: 1px;
+      background-color: var(--border-color);
     }
 
     .pipeline-stage {
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: 0.2rem;
+      gap: 0.35rem;
+    }
+
+    .pipeline-stage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
     }
 
     .pipeline-stage-label {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.5rem;
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.05em;
@@ -164,27 +190,49 @@
     }
 
     .pipeline-stage-value {
-      font-size: 1.5rem;
+      font-size: 1.25rem;
       font-weight: 700;
-      line-height: 1.15;
+      line-height: 1.1;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
     }
 
-    .pipeline-arrow {
-      color: var(--text-muted);
-      font-size: 1.125rem;
-      user-select: none;
+    .pipeline-stage-bar {
+      margin-inline-start: 1rem;
+      height: 6px;
+      background-color: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
     }
 
+    .pipeline-stage-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pipeline-stage-fill {
+        transition: none;
+      }
+    }
+
+    .pipeline-stage-fill--new { background-color: var(--status-new-fg); }
+    .pipeline-stage-fill--inspection { background-color: var(--status-inspection-fg); }
+    .pipeline-stage-fill--approved { background-color: var(--status-approved-fg); }
+    .pipeline-stage-fill--rejected { background-color: var(--status-rejected-fg); }
+
     .pipeline-decision {
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.625rem;
+      padding-block-start: 0.25rem;
     }
 
     .pipeline-decision-heading {
       margin: 0;
+      padding-inline-start: 1rem;
       font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -194,11 +242,13 @@
 
     .pipeline-decision-pair {
       display: flex;
-      align-items: center;
-      gap: 1.25rem;
+      flex-direction: column;
+      gap: 0.75rem;
     }
 
     .status-dot {
+      position: relative;
+      z-index: 1;
       width: 8px;
       height: 8px;
       border-radius: 50%;
@@ -211,59 +261,42 @@
     .status-dot--approved { background-color: var(--status-approved-fg); }
     .status-dot--rejected { background-color: var(--status-rejected-fg); }
 
-    /* Proportional 8px progress bar */
-    .pipeline-bar {
-      margin-block-start: 0.625rem;
-      height: 8px;
-      width: 100%;
-      background-color: var(--border-color);
-      border-radius: 999px;
-      overflow: hidden;
-      display: flex;
-    }
-
-    .pipeline-bar-seg {
-      height: 100%;
-      transition: width 0.3s ease;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .pipeline-bar-seg {
-        transition: none;
-      }
-    }
-
-    .pipeline-bar-seg--new { background-color: var(--status-new-fg); }
-    .pipeline-bar-seg--inspection { background-color: var(--status-inspection-fg); }
-    .pipeline-bar-seg--approved { background-color: var(--status-approved-fg); }
-    .pipeline-bar-seg--rejected { background-color: var(--status-rejected-fg); }
-
-    @media (max-width: 640px) {
-      .pipeline-panel {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 1rem;
+    @media (max-width: 900px) {
+      .dashboard-layout {
+        grid-template-columns: 1fr;
       }
 
-      .pipeline-total {
-        padding-inline-end: 0;
-        padding-block-end: 0.875rem;
-        border-inline-end: none;
-        border-block-end: 1px solid var(--border-color);
+      .pipeline-wrapper {
+        position: static;
       }
 
       .pipeline-stages {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.875rem 1rem;
+        gap: 0.875rem 1.25rem;
       }
 
-      .pipeline-arrow {
+      .pipeline-stages::before {
         display: none;
       }
 
       .pipeline-decision {
         grid-column: 1 / -1;
+        padding-block-start: 0;
+      }
+
+      .pipeline-decision-heading {
+        padding-inline-start: 0;
+      }
+
+      .pipeline-decision-pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.875rem 1.25rem;
+      }
+
+      .pipeline-stage-bar {
+        margin-inline-start: 0;
       }
     }
 
@@ -498,66 +531,67 @@
       <p class="site-description">Track every battery warranty claim from first report to final decision. Search a claim, filter by stage, and move each one forward as it is inspected and decided.</p>
     </header>
 
-    <main>
-      <!-- Status Pipeline Summary -->
-      <section aria-label="Claim summary">
+    <main class="dashboard-layout">
+      <!-- Status Pipeline Summary (Left Column) -->
+      <aside aria-label="Claim summary">
         <div id="summary-cards" class="pipeline-wrapper"></div>
-      </section>
+      </aside>
 
-      <!-- Search & Status Filter -->
-      <search>
-        <div class="controls-bar">
-          <div class="control-group">
-            <label class="control-label" for="search-input">Search Claim or Serial</label>
-            <input
-              id="search-input"
-              class="control-input"
-              type="search"
-              placeholder="e.g. WC-1001 or MB12-240518"
-              autocomplete="off"
-              autocorrect="off"
-              autocapitalize="none"
-              spellcheck="false"
-            >
-          </div>
+      <!-- Filters & Claims Table (Right Column) -->
+      <div class="dashboard-main">
+        <search>
+          <div class="controls-bar">
+            <div class="control-group">
+              <label class="control-label" for="search-input">Search Claim or Serial</label>
+              <input
+                id="search-input"
+                class="control-input"
+                type="search"
+                placeholder="e.g. WC-1001 or MB12-240518"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+              >
+            </div>
 
-          <div class="control-group control-group--filter">
-            <label class="control-label" for="status-filter">Status</label>
-            <select id="status-filter" class="control-select">
-              <option value="All">All</option>
-              <option value="New">New</option>
-              <option value="Inspection">Inspection</option>
-              <option value="Approved">Approved</option>
-              <option value="Rejected">Rejected</option>
-            </select>
+            <div class="control-group control-group--filter">
+              <label class="control-label" for="status-filter">Status</label>
+              <select id="status-filter" class="control-select">
+                <option value="All">All</option>
+                <option value="New">New</option>
+                <option value="Inspection">Inspection</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
           </div>
+        </search>
+
+        <div
+          class="table-wrapper"
+          tabindex="0"
+          role="region"
+          aria-labelledby="claims-table-caption"
+        >
+          <table class="claims-table">
+            <caption id="claims-table-caption" class="visually-hidden">
+              Megamp battery warranty claims
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Claim No</th>
+                <th scope="col">Serial</th>
+                <th scope="col">Model</th>
+                <th scope="col">City</th>
+                <th scope="col">Date</th>
+                <th scope="col">Status</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="claims-tbody"></tbody>
+          </table>
         </div>
-      </search>
-
-      <!-- Claims Table -->
-      <div
-        class="table-wrapper"
-        tabindex="0"
-        role="region"
-        aria-labelledby="claims-table-caption"
-      >
-        <table class="claims-table">
-          <caption id="claims-table-caption" class="visually-hidden">
-            Megamp battery warranty claims
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">Claim No</th>
-              <th scope="col">Serial</th>
-              <th scope="col">Model</th>
-              <th scope="col">City</th>
-              <th scope="col">Date</th>
-              <th scope="col">Status</th>
-              <th scope="col">Action</th>
-            </tr>
-          </thead>
-          <tbody id="claims-tbody"></tbody>
-        </table>
       </div>
     </main>
 
@@ -653,6 +687,17 @@
 
       const total = counts.Total || 1;
       const pct = (value) => `${((value / total) * 100).toFixed(2)}%`;
+      const renderStage = (label, key, count) => `
+        <div class="pipeline-stage">
+          <div class="pipeline-stage-row">
+            <span class="pipeline-stage-label"><span class="status-dot status-dot--${key}" aria-hidden="true"></span>${escapeHtml(label)}</span>
+            <span class="pipeline-stage-value">${escapeHtml(count)}</span>
+          </div>
+          <div class="pipeline-stage-bar" title="${escapeHtml(label)}: ${escapeHtml(count)} of ${escapeHtml(counts.Total)}">
+            <div class="pipeline-stage-fill pipeline-stage-fill--${key}" style="width: ${pct(count)}"></div>
+          </div>
+        </div>
+      `;
 
       summaryCardsEl.innerHTML = `
         <div class="pipeline-panel">
@@ -661,36 +706,16 @@
             <p class="pipeline-total-value">${escapeHtml(counts.Total)}</p>
           </div>
           <div class="pipeline-stages">
-            <div class="pipeline-stage">
-              <span class="pipeline-stage-label"><span class="status-dot status-dot--new" aria-hidden="true"></span>New</span>
-              <span class="pipeline-stage-value">${escapeHtml(counts.New)}</span>
-            </div>
-            <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
-            <div class="pipeline-stage">
-              <span class="pipeline-stage-label"><span class="status-dot status-dot--inspection" aria-hidden="true"></span>Inspection</span>
-              <span class="pipeline-stage-value">${escapeHtml(counts.Inspection)}</span>
-            </div>
-            <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+            ${renderStage("New", "new", counts.New)}
+            ${renderStage("Inspection", "inspection", counts.Inspection)}
             <div class="pipeline-decision">
               <p class="pipeline-decision-heading">Decision</p>
               <div class="pipeline-decision-pair">
-                <div class="pipeline-stage">
-                  <span class="pipeline-stage-label"><span class="status-dot status-dot--approved" aria-hidden="true"></span>Approved</span>
-                  <span class="pipeline-stage-value">${escapeHtml(counts.Approved)}</span>
-                </div>
-                <div class="pipeline-stage">
-                  <span class="pipeline-stage-label"><span class="status-dot status-dot--rejected" aria-hidden="true"></span>Rejected</span>
-                  <span class="pipeline-stage-value">${escapeHtml(counts.Rejected)}</span>
-                </div>
+                ${renderStage("Approved", "approved", counts.Approved)}
+                ${renderStage("Rejected", "rejected", counts.Rejected)}
               </div>
             </div>
           </div>
-        </div>
-        <div class="pipeline-bar" role="img" aria-label="Claim distribution: New ${escapeHtml(counts.New)}, Inspection ${escapeHtml(counts.Inspection)}, Approved ${escapeHtml(counts.Approved)}, Rejected ${escapeHtml(counts.Rejected)}">
-          <div class="pipeline-bar-seg pipeline-bar-seg--new" style="width: ${pct(counts.New)}" title="New: ${escapeHtml(counts.New)}"></div>
-          <div class="pipeline-bar-seg pipeline-bar-seg--inspection" style="width: ${pct(counts.Inspection)}" title="Inspection: ${escapeHtml(counts.Inspection)}"></div>
-          <div class="pipeline-bar-seg pipeline-bar-seg--approved" style="width: ${pct(counts.Approved)}" title="Approved: ${escapeHtml(counts.Approved)}"></div>
-          <div class="pipeline-bar-seg pipeline-bar-seg--rejected" style="width: ${pct(counts.Rejected)}" title="Rejected: ${escapeHtml(counts.Rejected)}"></div>
         </div>
       `;
     }
