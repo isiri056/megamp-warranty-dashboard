@@ -3,37 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Battery Warranty Claims Dashboard | Megamp</title>
+  <title>Warranty Claims | Megamp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* ==========================================================================
-       Base & Theme Tokens
+       Design Tokens
        ========================================================================== */
     :root {
-      --bg-page: #f7f8f5;
-      --bg-surface: #ffffff;
-      --bg-subtle: #f3f5ef;
-      --text-primary: #111827;
-      --text-secondary: #4b5563;
-      --text-muted: #6b7280;
-      --border-color: #e5e7eb;
-      --border-strong: #9ca3af;
+      --bg-page: #F7F8FA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F7F8FA;
+      --text-primary: #20242B;
+      --text-secondary: #747B87;
+      --border-color: #E8EAED;
+      --border-strong: #D1D5DB;
 
       /* Olive Green Accent */
-      --accent: #4f6b2a;
-      --accent-hover: #3d5320;
+      --accent: #526D32;
+      --accent-hover: #425828;
+      --accent-soft: #EEF2E8;
 
-      /* Status Badge Palette */
-      --status-new-bg: #dbeafe;
-      --status-new-fg: #1e40af;
-      --status-inspection-bg: #fef3c7;
-      --status-inspection-fg: #92400e;
-      --status-approved-bg: #dcfce7;
-      --status-approved-fg: #166534;
-      --status-rejected-bg: #fee2e2;
-      --status-rejected-fg: #991b1b;
+      /* Summary & Status Tints */
+      --status-new-bg: #EFF6FF;
+      --status-new-fg: #1D4ED8;
+      --status-inspection-bg: #FFFBEB;
+      --status-inspection-fg: #B45309;
+      --status-approved-bg: #ECFDF5;
+      --status-approved-fg: #15803D;
+      --status-rejected-bg: #FEF2F2;
+      --status-rejected-fg: #B91C1C;
 
       --radius-md: 8px;
-      --radius-lg: 10px;
+      --radius-lg: 12px;
       --focus-ring: 3px solid var(--accent);
     }
 
@@ -45,11 +48,12 @@
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 1rem;
+      font-family: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.9375rem;
       line-height: 1.5;
       color: var(--text-primary);
       background-color: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
     }
 
     :focus-visible {
@@ -58,299 +62,291 @@
     }
 
     /* ==========================================================================
-       Layout Shell & Header
+       Top Navigation Bar
        ========================================================================== */
-    .page-shell {
-      max-inline-size: 1120px;
-      margin-inline: auto;
-      padding: 1.5rem 1rem 2.5rem;
-    }
-
-    .site-header {
-      margin-block-end: 1.5rem;
-      padding-block-end: 1.25rem;
+    .top-nav {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-surface);
       border-block-end: 1px solid var(--border-color);
     }
 
-    .site-eyebrow {
-      margin: 0 0 0.35rem;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
+    /* Decorative pale-green diagonal/curved accent in top-right */
+    .top-nav::after {
+      content: "";
+      position: absolute;
+      inset-block-start: -24px;
+      inset-inline-end: -32px;
+      width: 260px;
+      height: 110px;
+      background: radial-gradient(ellipse at 70% 30%, rgba(82, 109, 50, 0.14), rgba(82, 109, 50, 0.04) 60%, transparent 75%);
+      transform: rotate(-10deg);
+      pointer-events: none;
     }
 
-    .site-title {
-      margin: 0 0 0.45rem;
-      font-size: clamp(1.5rem, 3vw, 1.875rem);
-      font-weight: 800;
-      letter-spacing: -0.015em;
+    .top-nav-inner {
+      position: relative;
+      z-index: 1;
+      max-inline-size: 1160px;
+      margin-inline: auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+    }
+
+    .nav-logo {
+      width: 24px;
+      height: 24px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .nav-brand-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 18px;
+      background-color: var(--border-color);
+    }
+
+    .nav-section {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       Page Shell & Header
+       ========================================================================== */
+    .page-shell {
+      max-inline-size: 1160px;
+      margin-inline: auto;
+      padding: 1.75rem 1.25rem 2.5rem;
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      margin-block-end: 1.5rem;
+    }
+
+    .page-title {
+      margin: 0 0 0.25rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       color: var(--text-primary);
     }
 
-    .site-description {
+    .page-subtitle {
       margin: 0;
-      max-inline-size: 72ch;
       font-size: 0.9375rem;
       color: var(--text-secondary);
     }
 
-    /* ==========================================================================
-       Two-Column Dashboard Layout & Vertical Status Pipeline
-       ========================================================================== */
-    .dashboard-layout {
-      display: grid;
-      grid-template-columns: 280px minmax(0, 1fr);
-      gap: 1.25rem;
-      align-items: start;
-    }
-
-    .dashboard-main {
-      min-inline-size: 0;
-    }
-
-    .pipeline-wrapper {
-      position: sticky;
-      top: 1.25rem;
-    }
-
-    .pipeline-panel {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 1.125rem 1.25rem;
-    }
-
-    .pipeline-total {
-      padding-block-end: 1rem;
-      margin-block-end: 1rem;
-      border-block-end: 1px solid var(--border-color);
-    }
-
-    .pipeline-total-label {
-      margin: 0 0 0.25rem;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-    }
-
-    .pipeline-total-value {
-      margin: 0;
-      font-size: 2.25rem;
-      font-weight: 800;
-      line-height: 1.1;
-      color: var(--text-primary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .pipeline-stages {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 0.875rem;
-    }
-
-    /* Thin vertical connector line linking the stage dots */
-    .pipeline-stages::before {
-      content: "";
-      position: absolute;
-      left: 3.5px;
-      top: 0.65rem;
-      bottom: 1.25rem;
-      width: 1px;
-      background-color: var(--border-color);
-    }
-
-    .pipeline-stage {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .pipeline-stage-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .pipeline-stage-label {
+    .total-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-    }
-
-    .pipeline-stage-value {
-      font-size: 1.25rem;
-      font-weight: 700;
-      line-height: 1.1;
-      color: var(--text-primary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .pipeline-stage-bar {
-      margin-inline-start: 1rem;
-      height: 6px;
-      background-color: var(--bg-subtle);
+      padding: 0.375rem 0.875rem;
       border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .pipeline-stage-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .pipeline-stage-fill {
-        transition: none;
-      }
-    }
-
-    .pipeline-stage-fill--new { background-color: var(--status-new-fg); }
-    .pipeline-stage-fill--inspection { background-color: var(--status-inspection-fg); }
-    .pipeline-stage-fill--approved { background-color: var(--status-approved-fg); }
-    .pipeline-stage-fill--rejected { background-color: var(--status-rejected-fg); }
-
-    .pipeline-decision {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 0.625rem;
-      padding-block-start: 0.25rem;
-    }
-
-    .pipeline-decision-heading {
-      margin: 0;
-      padding-inline-start: 1rem;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .pipeline-decision-pair {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .status-dot {
-      position: relative;
-      z-index: 1;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
-      flex-shrink: 0;
-    }
-
-    .status-dot--new { background-color: var(--status-new-fg); }
-    .status-dot--inspection { background-color: var(--status-inspection-fg); }
-    .status-dot--approved { background-color: var(--status-approved-fg); }
-    .status-dot--rejected { background-color: var(--status-rejected-fg); }
-
-    @media (max-width: 900px) {
-      .dashboard-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .pipeline-wrapper {
-        position: static;
-      }
-
-      .pipeline-stages {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.875rem 1.25rem;
-      }
-
-      .pipeline-stages::before {
-        display: none;
-      }
-
-      .pipeline-decision {
-        grid-column: 1 / -1;
-        padding-block-start: 0;
-      }
-
-      .pipeline-decision-heading {
-        padding-inline-start: 0;
-      }
-
-      .pipeline-decision-pair {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.875rem 1.25rem;
-      }
-
-      .pipeline-stage-bar {
-        margin-inline-start: 0;
-      }
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      white-space: nowrap;
     }
 
     /* ==========================================================================
-       Search & Status Filter
+       Summary Cards (5-column desktop, 3/2 tablet, 2 mobile)
        ========================================================================== */
-    .controls-bar {
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.875rem;
+      margin-block-end: 1.25rem;
+    }
+
+    .summary-card {
+      position: relative;
+      overflow: hidden;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
       padding: 1rem;
-      margin-block-end: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+    }
+
+    .summary-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .summary-wave {
+      position: absolute;
+      inset-inline-end: 0;
+      inset-block-end: 0;
+      width: 110px;
+      height: 52px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.65;
+    }
+
+    .summary-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .summary-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .summary-icon--total { background-color: var(--accent-soft); color: var(--accent); }
+    .summary-icon--new { background-color: var(--status-new-bg); color: var(--status-new-fg); }
+    .summary-icon--inspection { background-color: var(--status-inspection-bg); color: var(--status-inspection-fg); }
+    .summary-icon--approved { background-color: var(--status-approved-bg); color: var(--status-approved-fg); }
+    .summary-icon--rejected { background-color: var(--status-rejected-bg); color: var(--status-rejected-fg); }
+
+    .summary-label {
+      margin: 0 0 0.125rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .summary-value {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 960px) {
+      .summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* ==========================================================================
+       Table Card (Toolbar + Table + Footer Bar)
+       ========================================================================== */
+    .table-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .table-toolbar {
+      padding: 1rem 1.25rem;
+      border-block-end: 1px solid var(--border-color);
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
-      align-items: end;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
     }
 
-    .control-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.375rem;
-      flex: 1 1 220px;
+    .search-field {
+      position: relative;
+      flex: 1 1 260px;
+      max-inline-size: 380px;
     }
 
-    .control-group--filter {
-      flex: 0 1 200px;
-    }
-
-    .control-label {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--text-primary);
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-secondary);
+      pointer-events: none;
     }
 
     .control-input,
     .control-select {
       font: inherit;
-      font-size: 0.9375rem;
+      font-size: 0.875rem;
       color: var(--text-primary);
       background-color: var(--bg-surface);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
-      padding: 0.5rem 0.75rem;
-      min-block-size: 40px;
+      min-block-size: 38px;
     }
 
-    /* ==========================================================================
-       Claims Table
-       ========================================================================== */
+    .control-input {
+      width: 100%;
+      padding: 0.45rem 0.75rem 0.45rem 2.25rem;
+    }
+
+    .toolbar-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.625rem;
+    }
+
+    .filter-field {
+      display: flex;
+      align-items: center;
+    }
+
+    .control-select {
+      padding: 0.45rem 0.75rem;
+      min-inline-size: 136px;
+    }
+
     .table-wrapper {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
       overflow-x: auto;
       max-inline-size: 100%;
     }
@@ -359,26 +355,30 @@
       width: 100%;
       border-collapse: collapse;
       text-align: left;
-      min-inline-size: 720px;
+      min-inline-size: 760px;
     }
 
     .claims-table th,
     .claims-table td {
-      padding: 0.8125rem 1rem;
+      padding: 0.75rem 1.25rem;
       border-block-end: 1px solid var(--border-color);
       vertical-align: middle;
-      font-size: 0.9375rem;
+      font-size: 0.875rem;
     }
 
     .claims-table thead th {
       background-color: var(--bg-subtle);
-      font-size: 0.8125rem;
-      font-weight: 700;
-      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       color: var(--text-secondary);
       white-space: nowrap;
+    }
+
+    .claims-table th.col-action,
+    .claims-table td.col-action {
+      text-align: right;
     }
 
     .claims-table tbody tr:last-child td {
@@ -386,52 +386,58 @@
     }
 
     .claims-table tbody tr:hover {
-      background-color: var(--bg-subtle);
+      background-color: #FAFBFD;
     }
 
-    .mono {
+    .claim-id {
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .battery-cell {
+      white-space: nowrap;
+    }
+
+    .battery-model {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .battery-serial {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: inherit;
+    }
+
+    .nowrap {
+      white-space: nowrap;
     }
 
     /* ==========================================================================
-       Status Badges
+       Status Pills
        ========================================================================== */
     .badge {
       display: inline-block;
       padding: 0.2rem 0.625rem;
       border-radius: 999px;
-      font-size: 0.8125rem;
+      font-size: 0.75rem;
       font-weight: 600;
       white-space: nowrap;
     }
 
-    .badge--new {
-      background-color: var(--status-new-bg);
-      color: var(--status-new-fg);
-    }
-
-    .badge--inspection {
-      background-color: var(--status-inspection-bg);
-      color: var(--status-inspection-fg);
-    }
-
-    .badge--approved {
-      background-color: var(--status-approved-bg);
-      color: var(--status-approved-fg);
-    }
-
-    .badge--rejected {
-      background-color: var(--status-rejected-bg);
-      color: var(--status-rejected-fg);
-    }
+    .badge--new { background-color: var(--status-new-bg); color: var(--status-new-fg); }
+    .badge--inspection { background-color: var(--status-inspection-bg); color: var(--status-inspection-fg); }
+    .badge--approved { background-color: var(--status-approved-bg); color: var(--status-approved-fg); }
+    .badge--rejected { background-color: var(--status-rejected-bg); color: var(--status-rejected-fg); }
 
     /* ==========================================================================
        Action Buttons & Empty/Closed States
        ========================================================================== */
     .action-group {
-      display: flex;
+      display: inline-flex;
       flex-wrap: wrap;
+      justify-content: flex-end;
       gap: 0.5rem;
     }
 
@@ -439,7 +445,7 @@
       font: inherit;
       font-size: 0.8125rem;
       font-weight: 600;
-      padding: 0.4rem 0.75rem;
+      padding: 0.375rem 0.75rem;
       min-block-size: 32px;
       border-radius: var(--radius-md);
       border: 1px solid transparent;
@@ -451,7 +457,7 @@
     .btn--primary,
     .btn--approve {
       background-color: var(--accent);
-      color: #ffffff;
+      color: #FFFFFF;
     }
 
     .btn--primary:hover,
@@ -460,19 +466,19 @@
     }
 
     .btn--reject {
-      background-color: #ffffff;
-      color: #991b1b;
-      border-color: #fca5a5;
+      background-color: #FFFFFF;
+      color: var(--status-rejected-fg);
+      border-color: #FCA5A5;
     }
 
     .btn--reject:hover {
-      background-color: #fee2e2;
+      background-color: var(--status-rejected-bg);
     }
 
     .closed-label {
       font-size: 0.8125rem;
       font-weight: 500;
-      color: var(--text-muted);
+      color: var(--text-secondary);
     }
 
     .empty-state {
@@ -482,18 +488,40 @@
       font-weight: 500;
     }
 
+    .table-footer {
+      padding: 0.75rem 1.25rem;
+      border-block-start: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .btn--outline-olive {
+      background-color: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-md);
+    }
+
+    .btn--outline-olive:hover {
+      background-color: #EEF3E6;
+    }
+
     /* ==========================================================================
-       Footer
+       Page Footer
        ========================================================================== */
     .site-footer {
-      margin-block-start: 2rem;
-      padding-block-start: 1rem;
-      border-block-start: 1px solid var(--border-color);
+      margin-block-start: 1.75rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 0.75rem;
-      font-size: 0.875rem;
+      font-size: 0.8125rem;
       color: var(--text-secondary);
     }
 
@@ -524,76 +552,124 @@
   </style>
 </head>
 <body>
-  <div class="page-shell">
-    <header class="site-header">
-      <p class="site-eyebrow">MEGAMP &nbsp;&middot;&nbsp; WARRANTY DESK</p>
-      <h1 class="site-title">Battery Warranty Claims Dashboard</h1>
-      <p class="site-description">Track every battery warranty claim from first report to final decision. Search a claim, filter by stage, and move each one forward as it is inspected and decided.</p>
-    </header>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <div class="nav-brand">
+        <svg class="nav-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="7" width="18" height="10" rx="2"></rect>
+          <path d="M22 10v4"></path>
+          <path d="M11 10l-2 2h4l-2 2"></path>
+        </svg>
+        <span class="nav-brand-name">Megamp</span>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <span class="nav-section">Warranty Operations</span>
+      </div>
+      <span class="nav-avatar" aria-hidden="true">M</span>
+    </div>
+  </header>
 
-    <main class="dashboard-layout">
-      <!-- Status Pipeline Summary (Left Column) -->
-      <aside aria-label="Claim summary">
-        <div id="summary-cards" class="pipeline-wrapper"></div>
-      </aside>
+  <main class="page-shell">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Warranty Claims</h1>
+        <p class="page-subtitle">Manage and review battery warranty claims</p>
+      </div>
+      <span id="header-total-pill" class="total-pill">15 Claims</span>
+    </div>
 
-      <!-- Filters & Claims Table (Right Column) -->
-      <div class="dashboard-main">
-        <search>
-          <div class="controls-bar">
-            <div class="control-group">
-              <label class="control-label" for="search-input">Search Claim or Serial</label>
-              <input
-                id="search-input"
-                class="control-input"
-                type="search"
-                placeholder="e.g. WC-1001 or MB12-240518"
-                autocomplete="off"
-                autocorrect="off"
-                autocapitalize="none"
-                spellcheck="false"
-              >
-            </div>
+    <!-- Summary Cards -->
+    <section aria-label="Claim summary">
+      <div id="summary-cards" class="summary-grid"></div>
+    </section>
 
-            <div class="control-group control-group--filter">
-              <label class="control-label" for="status-filter">Status</label>
+    <!-- Table Card -->
+    <section class="table-card" aria-label="Warranty claims list">
+      <search>
+        <div class="table-toolbar">
+          <div class="search-field">
+            <label class="visually-hidden" for="search-input">Search Claim or Serial</label>
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              id="search-input"
+              class="control-input"
+              type="search"
+              placeholder="Search by Claim No or Serial..."
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+            >
+          </div>
+
+          <div class="toolbar-filters">
+            <div class="filter-field">
+              <label class="visually-hidden" for="status-filter">Status</label>
               <select id="status-filter" class="control-select">
-                <option value="All">All</option>
+                <option value="All">All Statuses</option>
                 <option value="New">New</option>
                 <option value="Inspection">Inspection</option>
                 <option value="Approved">Approved</option>
                 <option value="Rejected">Rejected</option>
               </select>
             </div>
-          </div>
-        </search>
 
-        <div
-          class="table-wrapper"
-          tabindex="0"
-          role="region"
-          aria-labelledby="claims-table-caption"
-        >
-          <table class="claims-table">
-            <caption id="claims-table-caption" class="visually-hidden">
-              Megamp battery warranty claims
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Claim No</th>
-                <th scope="col">Serial</th>
-                <th scope="col">Model</th>
-                <th scope="col">City</th>
-                <th scope="col">Date</th>
-                <th scope="col">Status</th>
-                <th scope="col">Action</th>
-              </tr>
-            </thead>
-            <tbody id="claims-tbody"></tbody>
-          </table>
+            <div class="filter-field">
+              <label class="visually-hidden" for="location-filter">Location</label>
+              <select id="location-filter" class="control-select">
+                <option value="All">All Locations</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label class="visually-hidden" for="sort-select">Sort</label>
+              <select id="sort-select" class="control-select">
+                <option value="newest">Sort by: Newest</option>
+                <option value="oldest">Sort by: Oldest</option>
+                <option value="claimNo">Sort by: Claim No</option>
+              </select>
+            </div>
+          </div>
         </div>
+      </search>
+
+      <div
+        class="table-wrapper"
+        tabindex="0"
+        role="region"
+        aria-labelledby="claims-table-caption"
+      >
+        <table class="claims-table">
+          <caption id="claims-table-caption" class="visually-hidden">
+            Megamp battery warranty claims
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Claim ID</th>
+              <th scope="col">Battery</th>
+              <th scope="col">Location</th>
+              <th scope="col">Date</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="col-action">Action</th>
+            </tr>
+          </thead>
+          <tbody id="claims-tbody"></tbody>
+        </table>
       </div>
-    </main>
+
+      <div class="table-footer">
+        <span id="table-showing" aria-live="polite"></span>
+        <button
+          type="button"
+          id="toggle-show-all"
+          class="btn btn--outline-olive"
+          aria-expanded="false"
+          hidden
+        ></button>
+      </div>
+    </section>
 
     <footer class="site-footer">
       <span>Megamp Warranty Operations</span>
@@ -602,14 +678,14 @@
         <a href="notes.txt">notes.txt</a>
       </nav>
     </footer>
-  </div>
+  </main>
 
   <script>
     /* ==========================================================================
        State & Workflow Configuration (Single Source of Truth)
        ========================================================================== */
     const STATUS_FLOW = {
-      New: [{ label: "Start Inspection", next: "Inspection", variant: "btn--primary" }],
+      New: [{ label: "Start Inspection \u2192", next: "Inspection", variant: "btn--primary" }],
       Inspection: [
         { label: "Approve", next: "Approved", variant: "btn--approve" },
         { label: "Reject", next: "Rejected", variant: "btn--reject" }
@@ -638,8 +714,26 @@
 
     const searchInput = document.getElementById("search-input");
     const statusFilter = document.getElementById("status-filter");
+    const locationFilter = document.getElementById("location-filter");
+    const sortSelect = document.getElementById("sort-select");
     const summaryCardsEl = document.getElementById("summary-cards");
     const claimsTbodyEl = document.getElementById("claims-tbody");
+    const headerTotalPillEl = document.getElementById("header-total-pill");
+    const tableShowingEl = document.getElementById("table-showing");
+    const toggleShowAllBtn = document.getElementById("toggle-show-all");
+    const tableCardEl = document.querySelector(".table-card");
+
+    let showAll = false;
+
+    const CARD_ICONS = {
+      total: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>',
+      new: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>',
+      inspection: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+      approved: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>',
+      rejected: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>'
+    };
+
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
     /* ==========================================================================
        Helpers
@@ -653,18 +747,47 @@
         .replace(/'/g, "&#39;");
     }
 
+    function formatDisplayDate(isoDate) {
+      const [year, month, day] = String(isoDate).split("-");
+      const monthName = MONTHS[Number(month) - 1];
+      if (!year || !monthName || !day) return isoDate;
+      return `${Number(day)} ${monthName} ${year}`;
+    }
+
+    function populateLocationFilter() {
+      const cities = Array.from(new Set(claims.map((claim) => claim.city))).sort();
+      locationFilter.innerHTML = [
+        '<option value="All">All Locations</option>',
+        ...cities.map((city) => `<option value="${escapeHtml(city)}">${escapeHtml(city)}</option>`)
+      ].join("");
+    }
+
     function getFilteredClaims() {
       const query = searchInput.value.trim().toLowerCase();
       const selectedStatus = statusFilter.value;
+      const selectedLocation = locationFilter.value;
 
       return claims.filter((claim) => {
         const matchesStatus = selectedStatus === "All" || claim.status === selectedStatus;
+        const matchesLocation = selectedLocation === "All" || claim.city === selectedLocation;
         const matchesQuery =
           query === "" ||
           claim.claimNo.toLowerCase().includes(query) ||
           claim.serial.toLowerCase().includes(query);
-        return matchesStatus && matchesQuery;
+        return matchesStatus && matchesLocation && matchesQuery;
       });
+    }
+
+    function sortClaims(list) {
+      const mode = sortSelect.value;
+      const copy = [...list];
+      if (mode === "oldest") {
+        return copy.sort((a, b) => a.date.localeCompare(b.date));
+      }
+      if (mode === "claimNo") {
+        return copy.sort((a, b) => a.claimNo.localeCompare(b.claimNo));
+      }
+      return copy.sort((a, b) => b.date.localeCompare(a.date));
     }
 
     /* ==========================================================================
@@ -685,39 +808,32 @@
         }
       }
 
-      const total = counts.Total || 1;
-      const pct = (value) => `${((value / total) * 100).toFixed(2)}%`;
-      const renderStage = (label, key, count) => `
-        <div class="pipeline-stage">
-          <div class="pipeline-stage-row">
-            <span class="pipeline-stage-label"><span class="status-dot status-dot--${key}" aria-hidden="true"></span>${escapeHtml(label)}</span>
-            <span class="pipeline-stage-value">${escapeHtml(count)}</span>
-          </div>
-          <div class="pipeline-stage-bar" title="${escapeHtml(label)}: ${escapeHtml(count)} of ${escapeHtml(counts.Total)}">
-            <div class="pipeline-stage-fill pipeline-stage-fill--${key}" style="width: ${pct(count)}"></div>
-          </div>
-        </div>
-      `;
+      headerTotalPillEl.textContent = `${counts.Total} Claims`;
 
-      summaryCardsEl.innerHTML = `
-        <div class="pipeline-panel">
-          <div class="pipeline-total">
-            <p class="pipeline-total-label">Total Claims</p>
-            <p class="pipeline-total-value">${escapeHtml(counts.Total)}</p>
-          </div>
-          <div class="pipeline-stages">
-            ${renderStage("New", "new", counts.New)}
-            ${renderStage("Inspection", "inspection", counts.Inspection)}
-            <div class="pipeline-decision">
-              <p class="pipeline-decision-heading">Decision</p>
-              <div class="pipeline-decision-pair">
-                ${renderStage("Approved", "approved", counts.Approved)}
-                ${renderStage("Rejected", "rejected", counts.Rejected)}
+      const cards = [
+        { key: "total", label: "Total Claims", value: counts.Total, wave: "#EEF2E8" },
+        { key: "new", label: "New", value: counts.New, wave: "#EFF6FF" },
+        { key: "inspection", label: "Inspection", value: counts.Inspection, wave: "#FFFBEB" },
+        { key: "approved", label: "Approved", value: counts.Approved, wave: "#ECFDF5" },
+        { key: "rejected", label: "Rejected", value: counts.Rejected, wave: "#FEF2F2" }
+      ];
+
+      summaryCardsEl.innerHTML = cards
+        .map(
+          (card) => `
+            <div class="summary-card">
+              <div class="summary-icon summary-icon--${card.key}">${CARD_ICONS[card.key]}</div>
+              <div>
+                <p class="summary-label">${escapeHtml(card.label)}</p>
+                <p class="summary-value">${escapeHtml(card.value)}</p>
               </div>
+              <svg class="summary-wave" viewBox="0 0 110 52" fill="none" aria-hidden="true">
+                <path d="M0 52 C34 48, 52 14, 110 10 L110 52 Z" fill="${card.wave}" />
+              </svg>
             </div>
-          </div>
-        </div>
-      `;
+          `
+        )
+        .join("");
     }
 
     function renderActions(claim) {
@@ -743,29 +859,41 @@
     }
 
     function renderTable() {
-      const filtered = getFilteredClaims();
+      const filtered = sortClaims(getFilteredClaims());
+      const visible = showAll ? filtered : filtered.slice(0, 5);
+      tableShowingEl.textContent = `Showing ${visible.length} of ${claims.length} claims`;
+
+      if (filtered.length > 5) {
+        toggleShowAllBtn.hidden = false;
+        toggleShowAllBtn.setAttribute("aria-expanded", String(showAll));
+        toggleShowAllBtn.textContent = showAll ? "Show less" : `Show all ${filtered.length} claims`;
+      } else {
+        toggleShowAllBtn.hidden = true;
+      }
 
       if (filtered.length === 0) {
         claimsTbodyEl.innerHTML = `
           <tr>
-            <td colspan="7" class="empty-state">No claims found</td>
+            <td colspan="6" class="empty-state">No claims found</td>
           </tr>
         `;
         return;
       }
 
-      claimsTbodyEl.innerHTML = filtered
+      claimsTbodyEl.innerHTML = visible
         .map((claim) => {
           const badgeClass = `badge--${claim.status.toLowerCase()}`;
           return `
             <tr>
-              <td class="mono">${escapeHtml(claim.claimNo)}</td>
-              <td class="mono">${escapeHtml(claim.serial)}</td>
-              <td>${escapeHtml(claim.model)}</td>
+              <td class="claim-id">${escapeHtml(claim.claimNo)}</td>
+              <td class="battery-cell">
+                <div class="battery-model">${escapeHtml(claim.model)}</div>
+                <div class="battery-serial">${escapeHtml(claim.serial)}</div>
+              </td>
               <td>${escapeHtml(claim.city)}</td>
-              <td>${escapeHtml(claim.date)}</td>
+              <td class="nowrap">${escapeHtml(formatDisplayDate(claim.date))}</td>
               <td><span class="badge ${escapeHtml(badgeClass)}">${escapeHtml(claim.status)}</span></td>
-              <td>${renderActions(claim)}</td>
+              <td class="col-action">${renderActions(claim)}</td>
             </tr>
           `;
         })
@@ -793,6 +921,22 @@
 
     searchInput.addEventListener("input", render);
     statusFilter.addEventListener("change", render);
+    locationFilter.addEventListener("change", render);
+    sortSelect.addEventListener("change", render);
+
+    toggleShowAllBtn.addEventListener("click", () => {
+      const wasExpanded = showAll;
+      showAll = !showAll;
+      renderTable();
+
+      if (wasExpanded && tableCardEl) {
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        tableCardEl.scrollIntoView({
+          behavior: reduceMotion ? "auto" : "smooth",
+          block: "start"
+        });
+      }
+    });
 
     claimsTbodyEl.addEventListener("click", (event) => {
       const button = event.target.closest("button[data-claim][data-next]");
@@ -800,6 +944,7 @@
       advanceClaim(button.dataset.claim, button.dataset.next);
     });
 
+    populateLocationFilter();
     render();
   </script>
 </body>
