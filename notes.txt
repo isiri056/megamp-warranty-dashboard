@@ -25,8 +25,10 @@ Isiri H S, RNS Institute of Technology
 - Notifications (email or WhatsApp) to the customer when a claim is decided.
 
 3. AI TOOLS USED
+- Figma for the dashboard design just to check previously how it looks.
 - Claude (Anthropic): I explained what I want to build, how it should be visible to the people
   and it helped me plan the work, review the dashboard.
-- Figma for the dashboard design just to check previously how it looks.
+- Google Antigravity: generated index.html from a prompt I wrote from the task requirements, 
+  and applied later UI changes (layout and styling, 5-row view with Show all) that I specified.
 - I tested the dashboard myself in the browser and reviewed the code so I can
   explain and change it in the interview.
